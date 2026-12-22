@@ -19,7 +19,7 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Book"
-                      post:
+    post:
       summary: Add a book
       description: Adds a new book to the catalogue.
       requestBody:
