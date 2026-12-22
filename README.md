@@ -17,6 +17,7 @@ curl https://api.example.com/v1/books
 |---|---|---|
 | GET | /books | List books |
 | GET | /books/{bookId} | Get one book |
+| POST | /books | Add a book |
 
 ## Author
 Swathi K, Technical Writer
