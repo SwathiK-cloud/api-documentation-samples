@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Library API
+  version: 1.0.0
+  description: A fictional API for browsing a library catalogue.
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /books:
+    get:
+      summary: List books
+      description: Returns all books in the catalogue.
+      responses:
+        "200":
+          description: A list of books.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Book"
+  /books/{bookId}:
+    get:
+      summary: Get a book
+      description: Returns a single book by its ID.
+      parameters:
+        - name: bookId
+          in: path
+          required: true
+          description: Unique ID of the book.
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: The requested book.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "404":
+          description: Book not found.
+components:
+  schemas:
+    Book:
+      type: object
+      required: [id, title]
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: Malgudi Days
+        author:
+          type: string
+          example: R. K. Narayan
