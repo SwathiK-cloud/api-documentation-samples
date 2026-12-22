@@ -19,6 +19,32 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/Book"
+                      post:
+      summary: Add a book
+      description: Adds a new book to the catalogue.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title:
+                  type: string
+                  example: Swami and Friends
+                author:
+                  type: string
+                  example: R. K. Narayan
+      responses:
+        "201":
+          description: Book created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "400":
+          description: The title is missing or the request is invalid.
   /books/{bookId}:
     get:
       summary: Get a book
